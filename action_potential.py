@@ -14,6 +14,13 @@ class SpikeTrain:
     def display_firing_rate(self):
         firing_rate = self.calculate_firing_rate()
         print(f"Firing rate of {self.neuron}: {firing_rate} spikes per second")
+    def display_intervals (self):
+        intervals = []
+        for i in range(len(self.spike_times) - 1):
+            interval = self.spike_times[i + 1] - self.spike_times[i]
+            intervals.append(interval)
+            rounded_intervals = [round(gap, 2) for gap in intervals]
+        print(f"Intervals between spikes for {self.neuron}: {rounded_intervals} seconds")
 
 neuron_a = SpikeTrain('Neuron A', neuron_a, recording_duration)
 neuron_b = SpikeTrain('Neuron B', neuron_b, recording_duration)
